@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ollama-prompt-bench"
+version = "0.1.0"
+description = "CLI to benchmark prompt templates against local OpenAI-compatible or Ollama endpoints: latency, JSON-validity, and token-speed reports."
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "requests>=2.28",
+    "typer>=0.9",
+]
+
+[project.scripts]
+opb = "opb.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
